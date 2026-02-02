@@ -1,0 +1,57 @@
+<div class="suggestion-container">
+  <div class="header">
+    <h1>LISTE DES SUGGESTIONS</h1>
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchText" 
+        (input)="onSearch()"
+        placeholder="Rechercher une suggestion"
+        class="search-input">
+      <button class="search-btn" (click)="onSearch()">🔍 Rechercher</button>
+    </div>
+  </div>
+
+  <div class="suggestions-list">
+    <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card" [hidden]="suggestion.status === 'refusée'">
+      <div class="card-header">
+        <h3>{{ suggestion.title }}</h3>
+        <span class="category-badge">{{ suggestion.category }}</span>
+      </div>
+      
+      <p class="date">{{ suggestion.date | date:'dd/MM/yyyy' }}</p>
+      
+      <p class="description">{{ suggestion.description }}</p>
+      
+      <div class="card-footer">
+        <div class="left-section">
+          <span 
+            class="status-badge" 
+            [ngClass]="{
+              'status-accepted': suggestion.status === 'acceptée',
+              'status-refused': suggestion.status === 'refusée',
+              'status-pending': suggestion.status === 'en_attente'
+            }">
+            {{ suggestion.status === 'acceptée' ? 'acceptée' : suggestion.status === 'refusée' ? 'refusée' : 'en attente' }}
+          </span>
+        </div>
+        
+        <div class="actions">
+          <button 
+            class="btn-like" 
+            (click)="likeSuggestion(suggestion)"
+            [disabled]="suggestion.status === 'refusée'">
+            👍 Like ({{ suggestion.nbLikes }})
+          </button>
+          
+          <button 
+            class="btn-favorite" 
+            (click)="addToFavorites(suggestion)"
+            [class.is-favorite]="isFavorite(suggestion)">
+            {{ isFavorite(suggestion) ? '⭐ Aux favoris' : '☆ Ajouter aux favoris' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

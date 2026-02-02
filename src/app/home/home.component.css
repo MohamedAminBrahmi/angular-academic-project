@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+input[type="button"] {
+  margin: 0 auto;
+}
